@@ -1,0 +1,169 @@
+Apple Stock project Report 
+1. Project Overview
+This project presents a comprehensive dashboard analyzing Apple Inc.’s stock performance. The goal was to create both company‑focused and customer‑friendly dashboards that transform raw financial data into clear, actionable insights.
+
+2. Data Collection
+- Source: Historical Apple stock data ( Dates ,Adj Close ,Close	,High,	Low, Open ,Volume).
+- Tools used:
+- Excel for initial data cleaning.
+- Python  
+import pandas as pd
+import os
+print(os.getcwd())
+
+upload cv file from your desktop
+df = pd.read_csv(r"C:\Users\pooja\Downloads\apple_stock.csv")
+
+ for calculations and transformations.
+
+Unnamed: 0	Adj Close	Close	High	Low	Open	Volume
+0	1980-12-12	0.098834	0.128348	0.128906	0.128348	0.128348	469033600
+1	1980-12-15	0.093678	0.121652	0.122210	0.121652	0.122210	175884800
+2	1980-12-16	0.086802	0.112723	0.113281	0.112723	0.113281	105728000
+3	1980-12-17	0.088951	0.115513	0.116071	0.115513	0.115513	86441600
+4	1980-12-18	0.091530	0.118862	0.119420	0.118862	0.118862	73449600
+
+
+data description df.info()
+class 'pandas.core.frame.DataFrame'>
+RangeIndex: 11107 entries, 0 to 11106
+Data columns (total 7 columns):
+ #   Column      Non-Null Count  Dtype  
+---  ------      --------------  -----  
+ 0   Unnamed: 0  11107 non-null  object 
+ 1   Adj Close   11107 non-null  float64
+ 2   Close       11107 non-null  float64
+ 3   High        11107 non-null  float64
+ 4   Low         11107 non-null  float64
+ 5   Open        11107 non-null  float64
+ 6   Volume      11107 non-null  int64  
+dtypes: float64(5), int64(1), object(1)
+memory usage: 607.5+ KB
+
+# Assuming your dataframe is named df
+
+# Daily Returns: percentage change in 'Close' price
+df['Daily_Return'] = df['Close'].pct_change()
+
+# 7-day Moving Average of Close price
+df['MA_7'] = df['Close'].rolling(window=7).mean()
+
+# 30-day Moving Average of Close price
+df['MA_30'] = df['Close'].rolling(window=30).mean()
+
+# Optional: Volatility (rolling standard deviation of returns)
+df['Volatility_7'] = df['Daily_Return'].rolling(window=7).std()
+
+# Preview the new columns
+print(df.head(15))
+
+
+         Date       Close     Volume  Daily_Return     7Day_MA  30Day_MA  \
+0   2021-08-16  151.119995  103296000           NaN         NaN       NaN   
+1   2021-08-17  150.190002   92229700     -0.006154         NaN       NaN   
+2   2021-08-30  153.119995   90956700      0.019509         NaN       NaN   
+3   2021-08-31  151.830002   86453100     -0.008425         NaN       NaN   
+4   2021-09-01  152.509995   80313700      0.004479         NaN       NaN   
+5   2021-09-02  153.649994   71115500      0.007475         NaN       NaN   
+6   2021-09-03  154.300003   57808700      0.004230  152.388569       NaN   
+7   2021-09-07  156.690002   82278300      0.015489  153.184285       NaN   
+8   2021-09-08  155.110001   74420200     -0.010084  153.887142       NaN   
+9   2021-09-09  154.070007   57305700     -0.006705  154.022858       NaN   
+10  2021-10-28  152.570007  100077900     -0.009736  154.128573       NaN   
+11  2021-11-02  150.020004   69122000     -0.016714  153.772860       NaN   
+12  2021-11-03  151.490005   54511500      0.009799  153.464290       NaN   
+13  2021-11-04  150.960007   60394600     -0.003499  152.987148       NaN   
+14  2021-11-05  151.279999   65463900      0.002120  152.214290       NaN   
+
+          MA_7  MA_30  Volatility_7  
+0          NaN    NaN           NaN  
+1          NaN    NaN           NaN  
+2          NaN    NaN           NaN  
+3          NaN    NaN           NaN  
+4          NaN    NaN           NaN  
+5          NaN    NaN           NaN  
+6   152.388569    NaN           NaN  
+7   153.184285    NaN      0.010261  
+8   153.887142    NaN      0.011064  
+9   154.022858    NaN      0.009534  
+10  154.128573    NaN      0.009759  
+11  153.772860    NaN      0.011530  
+12  153.464290    NaN      0.011886  
+13  152.987148    NaN      0.011570  
+14  152.214290    NaN      0.008759  
+## By the Use matplotlib or seaborn to plot the stock price with moving averages:
+Step 5: Returns & Volatility Visualization 
+
+ What This Gives You
+- Close + MA lines → See short-term vs long-term trend shifts.
+- Daily Returns → Spot spikes and drops in performance.
+- Volatility → Understand risk and stability over time.
+       
+#After visualization, the next step will be SQL integration: loading this cleaned dataset into a database and 
+shing the Python visualizations?
+. Save cleaned dataset
+. Create MySQL database and import
+!pip install pymysql sqlalchemy
+- SQL for structured queries and filtering.
+
+3. Data Preparation
+- Cleaned missing values and standardized date formats.
+- Calculated key metrics:
+- Latest Close
+- Average Close
+- Max/Min Close
+- Average & Max Volume
+- Daily Returns
+- Created derived measures:
+- 7‑Day Moving Average
+- 30‑Day Moving Average
+- Quarterly averages
+
+4. Dashboard Design for
+1. customer interactive 2. company‑level analysis 
+Built in Power BI with the following components:
+- KPIs at the top: Snapshot of latest close, averages, highs/lows, and volumes.
+- Line Charts:
+- Stock trend with 7‑day and 30‑day moving averages.
+- Latest 7‑Day MA vs. Close Price.
+- Bar Chart: Quarterly average open vs. high prices.
+- Pie Chart: Breakdown of daily returns by year.
+- Volume Trend Chart: Trading activity by year and quarter.
+
+5. Key Metrics
+- Latest Close
+- Average Close
+- Max/Min Close
+- Average & Max Volume
+- Sum of Adjusted Close
+Example:
+latest_close = df['Adj Close'].iloc[-1]
+avg_close = df['Adj Close'].mean()
+max_close = df['Adj Close'].max()
+min_close = df['Adj Close'].min()
+avg_volume = df['Volume'].mean()
+max_volume = df['Volume'].max()
+
+
+6. Insights Delivered
+- Clear view of short‑term vs. long‑term stock trends.
+- Quarterly performance comparisons for business cycles.
+- Historical return contributions by year.
+- Trading volume patterns across years and quarters.
+
+7. Tools & Skills Applied
+- Excel: Raw data handling, formulas, pivot tables.
+- Python: Data cleaning, exploratory analysis, visualization
+- SQL: Querying and filtering structured datasets.
+- Power BI: Interactive dashboards, DAX measures, storytelling.
+
+8. Outcome
+The dashboard provides both company‑level analysis (deep financial metrics, quarterly comparisons) and customer‑friendly insights (simplified KPIs, clear trend visuals). It demonstrates the ability to integrate multiple tools into a cohesive workflow and present data in a professional, decision‑ready format.
+
+8. Next Steps
+- Add risk metrics (Volatility, Sharpe Ratio).
+- Compare Apple’s performance against benchmarks (S&P 500, NASDAQ).
+- Enhance customer dashboard with simplified labels and intuitive visuals
+✨ This project reflects my ability to combine technical depth with customer‑centric presentation, making complex financial data accessible and actionable.
+
+
